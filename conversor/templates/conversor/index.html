@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor Binario</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'conversor/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Conversor de Binario</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.binary_number }}
+            <button type="submit">Convertir</button>
+        </form>
+        {% if result == 'error' %}
+            <p class="error">⚠️ El número ingresado no es válido. Solo se permiten 0 y 1.</p>
+        {% elif result %}
+            <div class="result">
+                <p><strong>Decimal:</strong> {{ result.decimal }}</p>
+                <p><strong>Octal:</strong> {{ result.octal }}</p>
+                <p><strong>Hexadecimal:</strong> {{ result.hexadecimal }}</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
